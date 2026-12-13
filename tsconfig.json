@@ -1,0 +1,12 @@
+{
+  "extends": "@mosetta/core/tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "incremental": false,
+    "outDir": "./dist"
+  },
+  "include": [
+    "tiles",
+    "test"
+  ]
+}

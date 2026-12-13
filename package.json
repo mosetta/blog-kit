@@ -1,0 +1,70 @@
+{
+  "name": "@mosetta/blog-kit",
+  "version": "0.0.13",
+  "license": "MIT",
+  "description": "@mosetta/blog-kit tile palette: the blocks a blog needs beyond the UI kit — an article list fed by the server, a slider of images, an external script tag for the site's analytics.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mosetta/blog-kit.git"
+  },
+  "exports": {
+    "./*": "./tiles/*/*.component.tsx"
+  },
+  "mosetta": {
+    "title": "Blog kit",
+    "description": "What a blog needs beyond the UI kit: a list of articles fed by the site, categories, a slider of images and a script tag for the site's analytics.",
+    "icon": "./assets/icon.svg",
+    "cover": "./assets/cover.svg"
+  },
+  "dependencies": {
+    "@mosetta/core": "0.0.59",
+    "@mosetta/react": "0.0.59",
+    "@mosetta/settings": "0.0.59",
+    "@mosetta/ui": "0.0.59",
+    "react": "19.2.0"
+  },
+  "devDependencies": {
+    "@mosetta/cli": "0.0.60-stage.20261213180041",
+    "@mosetta/testing": "0.0.9",
+    "@types/node": "26.6.10",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "oxlint": "1.95.0",
+    "react-dom": "19.2.0",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7"
+  },
+  "scripts": {
+    "lint": "oxlint tiles test",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "build": "mosetta build --root .",
+    "test": "pnpm lint && pnpm typecheck && pnpm test:unit && node tools/checkBuild.mjs"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "tiles",
+    "assets",
+    "README.md",
+    "site-pages.json"
+  ],
+  "packageManager": "pnpm@9.15.9",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "19.2.0",
+      "react-dom": "19.2.0",
+      "scheduler": "0.27.0",
+      "@mosetta/testing>@mosetta/core": "0.0.59",
+      "@mosetta/testing>@mosetta/react": "0.0.59",
+      "@mosetta/testing>@mosetta/di": "0.0.59",
+      "@mosetta/testing>@mosetta/runtime": "0.0.59",
+      "@mosetta/testing>@mosetta/server-action": "0.0.59",
+      "@mosetta/testing>@mosetta/telemetry": "0.0.13"
+    }
+  }
+}

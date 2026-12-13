@@ -1,0 +1,21 @@
+name: Publish npm package
+on: workflow_dispatch
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency: publish-npm
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/check
+      - name: Publish with npm Trusted Publishing
+        run: pnpm publish --access public --provenance --no-git-checks
