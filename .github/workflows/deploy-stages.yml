@@ -32,9 +32,7 @@ jobs:
             stage-vps) domain=mosetta.link; target=stage-vps ;;
             *) exit 1 ;;
           esac
-          name=$(node -p "require('./package.json').name")
-          version=$(node -p "require('./package.json').version")
-          test "$(pnpm view "$name@$version" version)" = "$version"
+          bash tools/checkRelease.sh
           pnpm exec mosetta build --root . --released "https://code.$domain/projects/platform/index.json" --no-showcase
           echo "MOSETTA_TARGET_ENV=$target" >> "$GITHUB_ENV"
           echo "MOSETTA_API=https://api.$domain" >> "$GITHUB_ENV"

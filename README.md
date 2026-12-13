@@ -43,4 +43,5 @@ trusted publisher. Run **Publish npm package** on `main` to publish with OIDC.
 After npm lists the release, run **Publish stage palette** on the same commit
 once for each target. Each GitHub environment (`stage-cf` and `stage-vps`) needs
 its own `MOSETTA_API_TOKEN` with permission to release the shared platform catalog.
-The workflow builds against that stage's catalog and pushes the new version there.
+The workflow checks the installed npm files against this checkout with `bash tools/checkRelease.sh`,
+then builds against that stage's catalog and pushes the new version there.
