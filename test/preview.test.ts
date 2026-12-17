@@ -12,6 +12,15 @@ describe('Tile previews', () => {
     expect(components.length).toBeGreaterThanOrEqual(5);
   });
 
+  it('reserves the sample slide proportions before the images load', async () => {
+    const { default: slider } = await import('../tiles/slider/slider.editor');
+    expect(slider.preview).toMatchObject({
+      children: [{ children: Array.from({ length: 3 }, () => ({
+        settings: { styles: { root: { base: { aspectRatio: '3 / 2' } } } },
+      })) }],
+    });
+  });
+
   for (const file of components) {
     const name = basename(file, '.component.tsx');
     it.each(['palette', true] as const)(name + ' renders offline in preview %s', async (previewMode) => {

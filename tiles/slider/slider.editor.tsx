@@ -10,7 +10,13 @@ import { ISliderSettings } from './sliderCommon';
 const IMAGE = '@mosetta/ui-kit-react@0.0.1/image';
 const picture = (id: string, seed: number) => ({
   id, reference: IMAGE, children: [],
-  settings: { src: `https://picsum.photos/seed/${seed}/480/320`, alt: `Sample ${seed}`, rounded: true },
+  settings: {
+    src: `https://picsum.photos/seed/${seed}/480/320`,
+    alt: `Sample ${seed}`,
+    rounded: true,
+    // Reserve the slide width while the sample image is still loading.
+    styles: { root: { base: { aspectRatio: '3 / 2' } } },
+  },
 });
 
 export default defineEditorSide<ISliderSettings>({

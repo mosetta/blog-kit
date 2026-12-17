@@ -1,5 +1,9 @@
 # @mosetta/blog-kit
 
+## 0.0.15
+
+- Reserve sample slide proportions while images load in the wide preview.
+
 ## 0.0.14
 
 - Give article lists and sliders wide previews and keep scripts and categories compact.
