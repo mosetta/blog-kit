@@ -15,6 +15,7 @@ const picture = (id: string, seed: number) => ({
 
 export default defineEditorSide<ISliderSettings>({
   // an empty strip is invisible — the specimen slides three sample pictures
+  previewSize: 'wide',
   preview: {
     children: [{
       id: 'slider', reference: '@mosetta/blog-kit@0.0.1/slider', settings: { height: 200 },

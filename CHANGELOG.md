@@ -1,5 +1,9 @@
 # @mosetta/blog-kit
 
+## 0.0.14
+
+- Give article lists and sliders wide previews and keep scripts and categories compact.
+
 ## 0.0.13
 
 - Include managed blog pages and the shared introduction prefab in the standalone npm palette.

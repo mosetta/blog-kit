@@ -17,6 +17,7 @@ import '@mosetta/ui/form.css';
 import { IScriptSettings } from './scriptCommon';
 
 export default defineEditorSide({
+  previewSize: 'compact',
   preview: 'self',
   Component() {
     const { draft, update } = useSettingsDraft<IScriptSettings>();

@@ -1,6 +1,6 @@
 {
   "name": "@mosetta/blog-kit",
-  "version": "0.0.13",
+  "version": "0.0.14",
   "license": "MIT",
   "description": "@mosetta/blog-kit tile palette: the blocks a blog needs beyond the UI kit — an article list fed by the server, a slider of images, an external script tag for the site's analytics.",
   "repository": {
@@ -17,15 +17,15 @@
     "cover": "./assets/cover.svg"
   },
   "dependencies": {
-    "@mosetta/core": "0.0.59",
-    "@mosetta/react": "0.0.59",
-    "@mosetta/settings": "0.0.59",
-    "@mosetta/ui": "0.0.59",
+    "@mosetta/core": "0.0.61-stage.20261216232852",
+    "@mosetta/react": "0.0.61-stage.20261216232852",
+    "@mosetta/settings": "0.0.61-stage.20261216232852",
+    "@mosetta/ui": "0.0.61-stage.20261216232852",
     "react": "19.2.0"
   },
   "devDependencies": {
-    "@mosetta/cli": "0.0.60-stage.20261213180041",
-    "@mosetta/testing": "0.0.9",
+    "@mosetta/cli": "0.0.61-stage.20261216232852",
+    "@mosetta/testing": "0.0.11-stage.20261216232852",
     "@types/node": "26.6.10",
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
@@ -58,13 +58,7 @@
     "overrides": {
       "react": "19.2.0",
       "react-dom": "19.2.0",
-      "scheduler": "0.27.0",
-      "@mosetta/testing>@mosetta/core": "0.0.59",
-      "@mosetta/testing>@mosetta/react": "0.0.59",
-      "@mosetta/testing>@mosetta/di": "0.0.59",
-      "@mosetta/testing>@mosetta/runtime": "0.0.59",
-      "@mosetta/testing>@mosetta/server-action": "0.0.59",
-      "@mosetta/testing>@mosetta/telemetry": "0.0.13"
+      "scheduler": "0.27.0"
     }
   }
 }

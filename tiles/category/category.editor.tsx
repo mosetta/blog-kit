@@ -9,6 +9,7 @@ import '@mosetta/ui/styler.css';
 import { CATEGORY_PARTS, CategoryFilter, ICategorySettings } from './categoryCommon';
 
 export default defineEditorSide({
+  previewSize: 'compact',
   preview: 'self',
   Component() {
     const { draft, update } = useSettingsDraft<ICategorySettings>();

@@ -13,9 +13,14 @@ try {
   const manifest = read(join(dir, 'manifest.json'));
   assert.equal(manifest.pkg, name);
   assert.equal(manifest.release, version);
-  const actual = manifest.entities.filter(e => e.reference.type === 'component').map(e => e.reference.name).sort();
+  const components = manifest.entities.filter(e => e.reference.type === 'component');
+  const actual = components.map(e => e.reference.name).sort();
   const expected = globSync('tiles/**/*.component.tsx').map(file => basename(file, '.component.tsx')).sort();
   assert.deepEqual(actual, expected);
+  const sizes = Object.fromEntries(components.map(e => [e.reference.name, e.previewSize ?? 'card']));
+  for (const tile of ['articleList', 'slider']) assert.equal(sizes[tile], 'wide', tile);
+  for (const tile of ['category', 'script']) assert.equal(sizes[tile], 'compact', tile);
+  assert.equal(sizes.categories, 'card');
   const pages = read(join(dir, 'site-pages.json'));
   assert.equal(pages.palette, name);
   assert.equal(pages.version, version);

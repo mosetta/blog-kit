@@ -9,6 +9,7 @@ import '@mosetta/ui/styler.css';
 import { ARTICLE_LIST_PARTS, IArticleListSettings } from './articleListCommon';
 
 export default defineEditorSide<IArticleListSettings>({
+  previewSize: 'wide',
   preview: 'self',
   // the block's states worth seeing side by side — its page in the workbench shows each live
   variants: [
