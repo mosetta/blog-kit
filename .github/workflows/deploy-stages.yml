@@ -33,15 +33,20 @@ jobs:
             *) exit 1 ;;
           esac
           bash tools/checkRelease.sh
-          pnpm exec mosetta build --root . --released "https://code.$domain/projects/platform/index.json" --no-showcase
+          if curl -fsI "https://code.$domain/projects/blog-kit/index.json" >/dev/null 2>&1; then
+            pnpm exec mosetta build --root . --released "https://code.$domain/projects/blog-kit/index.json" --no-showcase
+          else
+            pnpm exec mosetta build --root . --no-showcase
+          fi
           echo "MOSETTA_TARGET_ENV=$target" >> "$GITHUB_ENV"
           echo "MOSETTA_API=https://api.$domain" >> "$GITHUB_ENV"
           echo "MOSETTA_CABINET=https://platform.$domain" >> "$GITHUB_ENV"
-      - name: Push to the shared stage catalog
+      - name: Push to the blog-kit stage catalog
         env:
           MOSETTA_TOKEN: ${{ secrets.MOSETTA_API_TOKEN }}
         run: |
           : "${MOSETTA_TOKEN:?Set the stage environment secret MOSETTA_API_TOKEN}"
           export MOSETTA_AUTH_ORIGINS="$MOSETTA_CABINET,$MOSETTA_API"
           pnpm exec mosetta push --root . --target "$MOSETTA_TARGET_ENV" --no-build \
-            --cabinet "$MOSETTA_CABINET" --api "$MOSETTA_API" --target-path platform
+            --cabinet "$MOSETTA_CABINET" --api "$MOSETTA_API" \
+            --target-path palettes/@mosetta/blog-kit --project blog-kit
