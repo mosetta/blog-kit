@@ -1,5 +1,13 @@
 name: Publish npm package
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: npm dist-tag channel
+        type: choice
+        options: [stage, latest]
+        default: stage
+        required: true
 
 permissions:
   contents: read
@@ -18,4 +26,11 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/check
       - name: Publish with npm Trusted Publishing
-        run: pnpm publish --access public --provenance --no-git-checks
+        env:
+          CHANNEL: ${{ inputs.channel }}
+        run: |
+          case "$CHANNEL" in
+            stage|latest) ;;
+            *) echo "Unsupported channel: $CHANNEL" >&2; exit 1 ;;
+          esac
+          pnpm publish --access public --provenance --no-git-checks --tag "$CHANNEL"
